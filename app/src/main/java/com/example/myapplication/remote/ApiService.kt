@@ -5,17 +5,18 @@ import com.example.myapplication.model.LineaInvestigacion
 import com.example.myapplication.model.Proyecto
 import com.example.myapplication.model.Publicacion
 import retrofit2.http.GET
+import retrofit2.http.Url
 
 interface ApiService {
-    @GET("lineas")
-    suspend fun getLineas(): List<LineaInvestigacion>
+    @GET
+    suspend fun getLineas(@Url url: String): List<LineaInvestigacion>
 
-    @GET("investigadores")
-    suspend fun getInvestigadores(): List<Investigador>
+    @GET
+    suspend fun getInvestigadores(@Url url: String): List<Investigador>
 
-    @GET("proyectos")
-    suspend fun getProyectos(): List<Proyecto>
+    @GET
+    suspend fun getProyectos(@Url url: String): List<Proyecto>
 
-    @GET("publicaciones")
-    suspend fun getPublicaciones(): List<Publicacion>
+    @GET
+    suspend fun getPublicaciones(@Url url: String): List<Publicacion>
 }

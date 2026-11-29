@@ -58,10 +58,10 @@ object Repository {
 
     suspend fun cargarDesdeApi(): Boolean = try {
         val api = RetrofitInstance.api
-        val nuevasLineas = api.getLineas()
-        val nuevosInvestigadores = api.getInvestigadores()
-        val nuevosProyectos = api.getProyectos()
-        val nuevasPublicaciones = api.getPublicaciones()
+        val nuevasLineas = api.getLineas(RetrofitInstance.LINEAS_URL)
+        val nuevosInvestigadores = api.getInvestigadores(RetrofitInstance.INVESTIGADORES_URL)
+        val nuevosProyectos = api.getProyectos(RetrofitInstance.PROYECTOS_URL)
+        val nuevasPublicaciones = api.getPublicaciones(RetrofitInstance.PUBLICACIONES_URL)
         lineas = nuevasLineas
         investigadores = nuevosInvestigadores
         proyectos = nuevosProyectos
