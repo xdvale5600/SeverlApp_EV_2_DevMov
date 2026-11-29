@@ -56,19 +56,38 @@ object Repository {
     )
         private set
 
-    suspend fun cargarDesdeApi(): Boolean = try {
+    suspend fun cargarDesdeApi(): Boolean {
         val api = RetrofitInstance.api
-        val nuevasLineas = api.getLineas(RetrofitInstance.LINEAS_URL)
-        val nuevosInvestigadores = api.getInvestigadores(RetrofitInstance.INVESTIGADORES_URL)
-        val nuevosProyectos = api.getProyectos(RetrofitInstance.PROYECTOS_URL)
-        val nuevasPublicaciones = api.getPublicaciones(RetrofitInstance.PUBLICACIONES_URL)
-        lineas = nuevasLineas
-        investigadores = nuevosInvestigadores
-        proyectos = nuevosProyectos
-        publicaciones = nuevasPublicaciones
-        true
-    } catch (e: Exception) {
-        false
+        var algunaCargaExitosa = false
+
+        try {
+            investigadores = api.getInvestigadores(RetrofitInstance.INVESTIGADORES_URL)
+            algunaCargaExitosa = true
+        } catch (_: Exception) {
+        }
+
+        for (url in RetrofitInstance.LINEAS_URLS) {
+            try {
+                lineas = api.getLineas(url)
+                algunaCargaExitosa = true
+                break
+            } catch (_: Exception) {
+            }
+        }
+
+        try {
+            proyectos = api.getProyectos(RetrofitInstance.PROYECTOS_URL)
+            algunaCargaExitosa = true
+        } catch (_: Exception) {
+        }
+
+        try {
+            publicaciones = api.getPublicaciones(RetrofitInstance.PUBLICACIONES_URL)
+            algunaCargaExitosa = true
+        } catch (_: Exception) {
+        }
+
+        return algunaCargaExitosa
     }
 
     fun getLineaById(id: Int): LineaInvestigacion? = lineas.find { it.id == id }
