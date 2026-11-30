@@ -37,7 +37,8 @@ import com.example.myapplication.viewmodel.HomeViewModel
 fun HomeScreen(
     onLineaClick: (Int) -> Unit = {},
     onProyectoClick: (Int) -> Unit = {},
-    onIndicadoresClick: () -> Unit = {}
+    onIndicadoresClick: () -> Unit = {},
+    onManageDataClick: () -> Unit = {}
 ) {
     val viewModel: HomeViewModel = viewModel()
     val uiState = viewModel.uiState
@@ -92,9 +93,17 @@ fun HomeScreen(
             onClick = onIndicadoresClick,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 16.dp)
+                .padding(bottom = 8.dp)
         ) {
             Text("Ver indicadores")
+        }
+        Button(
+            onClick = onManageDataClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
+        ) {
+            Text("Administrar datos")
         }
 
         LazyColumn(

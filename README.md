@@ -25,6 +25,10 @@ Corre en `http://localhost:3000/api`; los datos iniciales están en `backend/dat
 
 La app conserva sus datos de ejemplo si una consulta falla. Las relaciones aceptan nombres camelCase o snake_case (por ejemplo, `idLinea` o `id_linea`); las colecciones deben responder con arreglos JSON compatibles con los modelos de `app/src/main/java/com/example/myapplication/model/`.
 
+`ApiService` y `Repository` ofrecen GET de colección y por ID, POST, PUT, PATCH y DELETE para las cuatro colecciones. Los métodos de escritura del repositorio actualizan las listas locales después de respuestas exitosas; PATCH recibe un `JsonObject` con los campos que se modificarán (usa los nombres snake_case de Xano). Las pruebas `ApiServiceCrudTest` verifican verbos, rutas, cuerpos y respuestas usando MockWebServer, sin modificar datos reales.
+
+La pantalla "Administrar datos", disponible desde el inicio, expone estas operaciones con formularios para las cuatro colecciones.
+
 ## Estado de integración verificado
 
 Las rutas `/investigador` y `/publicacion` respondieron `200 OK` con arreglos JSON en las pruebas directas. `/linea_investigacion` respondió `404 Not Found`; el modelo intenta rutas alternativas conocidas para esta colección, pero ninguna debe considerarse confirmada hasta recibir `200 OK`. `/proyecto` respondió `500` con `ERROR_FATAL: Invalid name`, por lo que requiere corrección en Xano antes de que la app pueda cargar proyectos.
