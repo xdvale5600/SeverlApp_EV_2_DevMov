@@ -9,4 +9,5 @@ sealed class Screen(val route: String) {
         fun createRoute(idProyecto: Int) = "detalle_proyecto/$idProyecto"
     }
     object Indicadores : Screen("indicadores")
+    object GestionDatos : Screen("gestion_datos")
 }

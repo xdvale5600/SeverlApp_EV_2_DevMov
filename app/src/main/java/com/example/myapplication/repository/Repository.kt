@@ -3,8 +3,15 @@ package com.example.myapplication.repository
 import com.example.myapplication.remote.RetrofitInstance
 import com.example.myapplication.model.LineaInvestigacion
 import com.example.myapplication.model.Investigador
+import com.example.myapplication.model.InvestigadorRequest
+import com.example.myapplication.model.LineaInvestigacionRequest
 import com.example.myapplication.model.Proyecto
+import com.example.myapplication.model.ProyectoRequest
 import com.example.myapplication.model.Publicacion
+import com.example.myapplication.model.PublicacionRequest
+import com.google.gson.JsonObject
+import retrofit2.HttpException
+import retrofit2.Response
 
 object Repository {
 
@@ -97,6 +104,110 @@ object Repository {
     fun getProyectoById(id: Int): Proyecto? = proyectos.find { it.id == id }
     fun getPublicacionesByProyecto(idProyecto: Int): List<Publicacion> = publicaciones.filter { it.idProyecto == idProyecto }
 
+    suspend fun crearLinea(request: LineaInvestigacionRequest): LineaInvestigacion {
+        val created = RetrofitInstance.api.createLinea(RetrofitInstance.LINEAS_URL, request)
+        lineas = lineas + created
+        return created
+    }
+
+    suspend fun obtenerLinea(id: Int): LineaInvestigacion =
+        RetrofitInstance.api.getLinea(itemUrl(RetrofitInstance.LINEAS_URL, id))
+
+    suspend fun reemplazarLinea(id: Int, request: LineaInvestigacionRequest): LineaInvestigacion {
+        val updated = RetrofitInstance.api.replaceLinea(itemUrl(RetrofitInstance.LINEAS_URL, id), request)
+        lineas = lineas.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun actualizarParcialmenteLinea(id: Int, fields: JsonObject): LineaInvestigacion {
+        val updated = RetrofitInstance.api.patchLinea(itemUrl(RetrofitInstance.LINEAS_URL, id), fields)
+        lineas = lineas.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun eliminarLinea(id: Int) {
+        RetrofitInstance.api.deleteLinea(itemUrl(RetrofitInstance.LINEAS_URL, id)).requireSuccess()
+        lineas = lineas.filterNot { it.id == id }
+    }
+
+    suspend fun crearInvestigador(request: InvestigadorRequest): Investigador {
+        val created = RetrofitInstance.api.createInvestigador(RetrofitInstance.INVESTIGADORES_URL, request)
+        investigadores = investigadores + created
+        return created
+    }
+
+    suspend fun obtenerInvestigador(id: Int): Investigador =
+        RetrofitInstance.api.getInvestigador(itemUrl(RetrofitInstance.INVESTIGADORES_URL, id))
+
+    suspend fun reemplazarInvestigador(id: Int, request: InvestigadorRequest): Investigador {
+        val updated = RetrofitInstance.api.replaceInvestigador(itemUrl(RetrofitInstance.INVESTIGADORES_URL, id), request)
+        investigadores = investigadores.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun actualizarParcialmenteInvestigador(id: Int, fields: JsonObject): Investigador {
+        val updated = RetrofitInstance.api.patchInvestigador(itemUrl(RetrofitInstance.INVESTIGADORES_URL, id), fields)
+        investigadores = investigadores.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun eliminarInvestigador(id: Int) {
+        RetrofitInstance.api.deleteInvestigador(itemUrl(RetrofitInstance.INVESTIGADORES_URL, id)).requireSuccess()
+        investigadores = investigadores.filterNot { it.id == id }
+    }
+
+    suspend fun crearProyecto(request: ProyectoRequest): Proyecto {
+        val created = RetrofitInstance.api.createProyecto(RetrofitInstance.PROYECTOS_URL, request)
+        proyectos = proyectos + created
+        return created
+    }
+
+    suspend fun obtenerProyecto(id: Int): Proyecto =
+        RetrofitInstance.api.getProyecto(itemUrl(RetrofitInstance.PROYECTOS_URL, id))
+
+    suspend fun reemplazarProyecto(id: Int, request: ProyectoRequest): Proyecto {
+        val updated = RetrofitInstance.api.replaceProyecto(itemUrl(RetrofitInstance.PROYECTOS_URL, id), request)
+        proyectos = proyectos.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun actualizarParcialmenteProyecto(id: Int, fields: JsonObject): Proyecto {
+        val updated = RetrofitInstance.api.patchProyecto(itemUrl(RetrofitInstance.PROYECTOS_URL, id), fields)
+        proyectos = proyectos.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun eliminarProyecto(id: Int) {
+        RetrofitInstance.api.deleteProyecto(itemUrl(RetrofitInstance.PROYECTOS_URL, id)).requireSuccess()
+        proyectos = proyectos.filterNot { it.id == id }
+    }
+
+    suspend fun crearPublicacion(request: PublicacionRequest): Publicacion {
+        val created = RetrofitInstance.api.createPublicacion(RetrofitInstance.PUBLICACIONES_URL, request)
+        publicaciones = publicaciones + created
+        return created
+    }
+
+    suspend fun obtenerPublicacion(id: Int): Publicacion =
+        RetrofitInstance.api.getPublicacion(itemUrl(RetrofitInstance.PUBLICACIONES_URL, id))
+
+    suspend fun reemplazarPublicacion(id: Int, request: PublicacionRequest): Publicacion {
+        val updated = RetrofitInstance.api.replacePublicacion(itemUrl(RetrofitInstance.PUBLICACIONES_URL, id), request)
+        publicaciones = publicaciones.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun actualizarParcialmentePublicacion(id: Int, fields: JsonObject): Publicacion {
+        val updated = RetrofitInstance.api.patchPublicacion(itemUrl(RetrofitInstance.PUBLICACIONES_URL, id), fields)
+        publicaciones = publicaciones.replaceById(id, updated) { it.id }
+        return updated
+    }
+
+    suspend fun eliminarPublicacion(id: Int) {
+        RetrofitInstance.api.deletePublicacion(itemUrl(RetrofitInstance.PUBLICACIONES_URL, id)).requireSuccess()
+        publicaciones = publicaciones.filterNot { it.id == id }
+    }
+
     fun buscarProyectos(query: String): List<Proyecto> {
         val termino = query.trim()
         if (termino.isEmpty()) return proyectos
@@ -116,4 +227,13 @@ object Repository {
             ).any { campo -> campo?.contains(termino, ignoreCase = true) == true }
         }
     }
+
+    private fun itemUrl(collectionUrl: String, id: Int): String = "$collectionUrl/$id"
+
+    private fun Response<Unit>.requireSuccess() {
+        if (!isSuccessful) throw HttpException(this)
+    }
+
+    private inline fun <T, ID> List<T>.replaceById(id: ID, replacement: T, idOf: (T) -> ID): List<T> =
+        filterNot { idOf(it) == id } + replacement
 }
