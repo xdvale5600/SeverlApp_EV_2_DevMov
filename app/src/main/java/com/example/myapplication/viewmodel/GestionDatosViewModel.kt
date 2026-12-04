@@ -58,11 +58,11 @@ class GestionDatosViewModel : ViewModel() {
         viewModelScope.launch {
             uiState = uiState.copy(cargando = true, error = null)
             try {
-                val loaded = Repository.cargarDesdeApi()
+                val result = Repository.cargarDesdeApi()
                 refreshLocalRecords()
                 uiState = uiState.copy(
                     cargando = false,
-                    error = if (loaded) null else "No se pudo cargar ningún recurso desde Xano."
+                    error = result.message
                 )
             } catch (error: IOException) {
                 uiState = uiState.copy(cargando = false, error = error.message ?: "No se pudo conectar con Xano.")

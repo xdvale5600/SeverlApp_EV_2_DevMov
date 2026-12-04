@@ -19,7 +19,7 @@ Corre en `http://localhost:3000/api`; los datos iniciales están en `backend/dat
 | Recurso | Endpoint GET |
 | --- | --- |
 | Investigadores | `https://x8ki-letl-twmt.n7.xano.io/api:18bhReO0/investigador` |
-| Líneas de investigación | `https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/linea_investigacion` |
+| Líneas de investigación | `https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/item` |
 | Proyectos | `https://x8ki-letl-twmt.n7.xano.io/api:cI2X62ni/proyecto` |
 | Publicaciones | `https://x8ki-letl-twmt.n7.xano.io/api:G-3F0xI0/publicacion` |
 
@@ -31,4 +31,4 @@ La pantalla "Administrar datos", disponible desde el inicio, expone estas operac
 
 ## Estado de integración verificado
 
-Las rutas `/investigador` y `/publicacion` respondieron `200 OK` con arreglos JSON en las pruebas directas. `/linea_investigacion` respondió `404 Not Found`; el modelo intenta rutas alternativas conocidas para esta colección, pero ninguna debe considerarse confirmada hasta recibir `200 OK`. `/proyecto` respondió `500` con `ERROR_FATAL: Invalid name`, por lo que requiere corrección en Xano antes de que la app pueda cargar proyectos.
+Las rutas `/investigador`, `/publicacion` y `/item` (líneas de investigación) respondieron `200 OK` con arreglos JSON en pruebas directas. `/proyecto` responde `500` con `ERROR_FATAL: Invalid name`, por lo que su paso "Query all Records" requiere corrección en Xano antes de que la app pueda cargar proyectos. La app muestra los recursos con errores sin descartar los datos locales de respaldo.

@@ -3,6 +3,7 @@ package com.example.myapplication
 import com.example.myapplication.model.Investigador
 import com.example.myapplication.model.Proyecto
 import com.example.myapplication.model.Publicacion
+import com.example.myapplication.remote.RetrofitInstance
 import com.google.gson.Gson
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,5 +41,13 @@ class XanoModelMappingTest {
         )
 
         assertEquals(3, investigador.idLinea)
+    }
+
+    @Test
+    fun usesConfiguredXanoLineCollectionRoute() {
+        assertEquals(
+            "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/item",
+            RetrofitInstance.LINEAS_URL
+        )
     }
 }
