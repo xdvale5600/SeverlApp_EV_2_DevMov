@@ -80,9 +80,9 @@ fun HomeScreen(
                 .padding(bottom = 12.dp)
         )
 
-        if (uiState.sinConexion) {
+        uiState.errorCarga?.let { error ->
             Text(
-                text = "Sin conexión con el servidor: mostrando datos locales",
+                text = "Error al cargar desde Xano: $error",
                 color = MaterialTheme.colorScheme.error,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(bottom = 8.dp)

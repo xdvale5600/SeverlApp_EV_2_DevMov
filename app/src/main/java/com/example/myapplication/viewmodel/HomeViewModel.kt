@@ -15,7 +15,7 @@ data class HomeUiState(
     val lineas: List<LineaInvestigacion> = Repository.lineas,
     val proyectos: List<Proyecto> = Repository.proyectos,
     val cargando: Boolean = false,
-    val sinConexion: Boolean = false
+    val errorCarga: String? = null
 )
 
 class HomeViewModel : ViewModel() {
@@ -29,13 +29,13 @@ class HomeViewModel : ViewModel() {
         datosSolicitados = true
         viewModelScope.launch {
             uiState = uiState.copy(cargando = true)
-            val ok = Repository.cargarDesdeApi()
-            uiState = filtrar(uiState.query).copy(cargando = false, sinConexion = !ok)
+            val result = Repository.cargarDesdeApi()
+            uiState = filtrar(uiState.query).copy(cargando = false, errorCarga = result.message)
         }
     }
 
     fun onQueryChanged(query: String) {
-        uiState = filtrar(query).copy(cargando = uiState.cargando, sinConexion = uiState.sinConexion)
+        uiState = filtrar(query).copy(cargando = uiState.cargando, errorCarga = uiState.errorCarga)
     }
 
     private fun filtrar(query: String): HomeUiState {

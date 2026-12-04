@@ -10,14 +10,7 @@ object RetrofitInstance {
 
     const val BASE_URL = "https://x8ki-letl-twmt.n7.xano.io/"
     const val INVESTIGADORES_URL = "https://x8ki-letl-twmt.n7.xano.io/api:18bhReO0/investigador"
-    const val LINEAS_URL = "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/linea_investigacion"
-    val LINEAS_URLS = listOf(
-        LINEAS_URL,
-        "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/linea",
-        "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/lineas",
-        "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/lineainvestigacion",
-        "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/linea_investigaciones"
-    )
+    const val LINEAS_URL = "https://x8ki-letl-twmt.n7.xano.io/api:QaWORvEw/item"
     const val PROYECTOS_URL = "https://x8ki-letl-twmt.n7.xano.io/api:cI2X62ni/proyecto"
     const val PUBLICACIONES_URL = "https://x8ki-letl-twmt.n7.xano.io/api:G-3F0xI0/publicacion"
 

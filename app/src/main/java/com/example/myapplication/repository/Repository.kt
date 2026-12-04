@@ -12,6 +12,14 @@ import com.example.myapplication.model.PublicacionRequest
 import com.google.gson.JsonObject
 import retrofit2.HttpException
 import retrofit2.Response
+import kotlinx.coroutines.CancellationException
+
+data class ApiLoadResult(val errors: Map<String, String>) {
+    val message: String?
+        get() = errors.entries.takeIf { it.isNotEmpty() }?.joinToString("; ") { (resource, error) ->
+            "$resource: $error"
+        }
+}
 
 object Repository {
 
@@ -63,38 +71,43 @@ object Repository {
     )
         private set
 
-    suspend fun cargarDesdeApi(): Boolean {
+    suspend fun cargarDesdeApi(): ApiLoadResult {
         val api = RetrofitInstance.api
-        var algunaCargaExitosa = false
+        val errors = linkedMapOf<String, String>()
 
         try {
             investigadores = api.getInvestigadores(RetrofitInstance.INVESTIGADORES_URL)
-            algunaCargaExitosa = true
-        } catch (_: Exception) {
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            errors["Investigadores"] = error.message ?: "Error desconocido"
         }
 
-        for (url in RetrofitInstance.LINEAS_URLS) {
-            try {
-                lineas = api.getLineas(url)
-                algunaCargaExitosa = true
-                break
-            } catch (_: Exception) {
-            }
+        try {
+            lineas = api.getLineas(RetrofitInstance.LINEAS_URL)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            errors["Líneas"] = error.message ?: "Error desconocido"
         }
 
         try {
             proyectos = api.getProyectos(RetrofitInstance.PROYECTOS_URL)
-            algunaCargaExitosa = true
-        } catch (_: Exception) {
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            errors["Proyectos"] = error.message ?: "Error desconocido"
         }
 
         try {
             publicaciones = api.getPublicaciones(RetrofitInstance.PUBLICACIONES_URL)
-            algunaCargaExitosa = true
-        } catch (_: Exception) {
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            errors["Publicaciones"] = error.message ?: "Error desconocido"
         }
 
-        return algunaCargaExitosa
+        return ApiLoadResult(errors)
     }
 
     fun getLineaById(id: Int): LineaInvestigacion? = lineas.find { it.id == id }
