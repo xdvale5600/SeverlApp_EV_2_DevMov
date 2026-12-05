@@ -82,7 +82,7 @@ class ApiServiceCrudTest {
 
     @Test
     fun projectSupportsCompleteCrud() = runBlocking {
-        val json = """{"id":9,"id_investigador":7,"titulo":"Bosque","anio":2025,"estado":"Activo"}"""
+        val json = """{"id":9,"investigador_id":7,"titulo":"Bosque","anio":2025,"estado":"Activo"}"""
         enqueueCrudResponses(json)
 
         assertTrue(api.getProyectos(url("proyecto")).isEmpty())
@@ -94,7 +94,7 @@ class ApiServiceCrudTest {
 
         assertCrudRequests(
             "proyecto",
-            """{"id_investigador":7,"titulo":"Bosque","anio":2025,"estado":"Activo"}""",
+            """{"investigador_id":7,"titulo":"Bosque","anio":2025,"estado":"Activo"}""",
             """{"estado":"Activo"}"""
         )
     }

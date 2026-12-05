@@ -29,6 +29,8 @@ La app conserva sus datos de ejemplo si una consulta falla. Las relaciones acept
 
 La pantalla "Administrar datos", disponible desde el inicio, expone estas operaciones con formularios para las cuatro colecciones.
 
+La app también incluye "Mi espacio": cada usuario puede seguir proyectos y guardar publicaciones. La selección se persiste localmente en el dispositivo y alimenta un panel personal con proyectos activos/finalizados, publicaciones guardadas y las tres publicaciones más recientes disponibles.
+
 ## Estado de integración verificado
 
-Las rutas `/investigador`, `/publicacion` y `/item` (líneas de investigación) respondieron `200 OK` con arreglos JSON en pruebas directas. `/proyecto` responde `500` con `ERROR_FATAL: Invalid name`, por lo que su paso "Query all Records" requiere corrección en Xano antes de que la app pueda cargar proyectos. La app muestra los recursos con errores sin descartar los datos locales de respaldo.
+Las rutas `/investigador`, `/publicacion`, `/item` (líneas de investigación) y `/proyecto` responden `200 OK` con arreglos JSON. Los proyectos de Xano usan `investigador_id` para su relación; el modelo Android acepta ese nombre junto con las variantes camelCase y snake_case usadas por los datos de demostración. La app muestra errores por recurso sin descartar los datos locales de respaldo.

@@ -19,7 +19,7 @@ class XanoModelMappingTest {
             Investigador::class.java
         )
         val proyecto = gson.fromJson(
-            """{"id":9,"id_investigador":7,"titulo":"Bosque","anio":2025,"estado":"Activo"}""",
+            """{"id":9,"investigador_id":7,"titulo":"Bosque","anio":2025,"estado":"Activo"}""",
             Proyecto::class.java
         )
         val publicacion = gson.fromJson(

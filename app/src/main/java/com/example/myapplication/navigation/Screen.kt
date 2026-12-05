@@ -10,4 +10,5 @@ sealed class Screen(val route: String) {
     }
     object Indicadores : Screen("indicadores")
     object GestionDatos : Screen("gestion_datos")
+    object MiEspacio : Screen("mi_espacio")
 }

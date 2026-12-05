@@ -12,6 +12,7 @@ import com.example.myapplication.ui.DetalleProyectoScreen
 import com.example.myapplication.ui.PantallaIndicadores
 import com.example.myapplication.ui.HomeScreen
 import com.example.myapplication.ui.GestionDatosScreen
+import com.example.myapplication.ui.MiEspacioScreen
 
 @Composable
 fun AppNavigation() {
@@ -34,6 +35,9 @@ fun AppNavigation() {
                 },
                 onManageDataClick = {
                     navController.navigate(Screen.GestionDatos.route)
+                },
+                onMiEspacioClick = {
+                    navController.navigate(Screen.MiEspacio.route)
                 }
             )
         }
@@ -71,6 +75,13 @@ fun AppNavigation() {
 
         composable(route = Screen.GestionDatos.route) {
             GestionDatosScreen(onBackClick = { navController.popBackStack() })
+        }
+
+        composable(route = Screen.MiEspacio.route) {
+            MiEspacioScreen(
+                onBackClick = { navController.popBackStack() },
+                onProyectoClick = { id -> navController.navigate(Screen.DetalleProyecto.createRoute(id)) }
+            )
         }
     }
 }
