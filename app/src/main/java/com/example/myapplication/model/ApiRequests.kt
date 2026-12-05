@@ -15,7 +15,7 @@ data class InvestigadorRequest(
 )
 
 data class ProyectoRequest(
-    @field:SerializedName("id_investigador")
+    @field:SerializedName(value = "investigador_id", alternate = ["idInvestigador", "id_investigador"])
     val idInvestigador: Int,
     val titulo: String,
     val anio: Int,

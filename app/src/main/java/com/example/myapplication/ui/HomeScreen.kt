@@ -17,8 +17,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -32,16 +34,20 @@ import com.example.myapplication.R
 import com.example.myapplication.model.LineaInvestigacion
 import com.example.myapplication.model.Proyecto
 import com.example.myapplication.viewmodel.HomeViewModel
+import com.example.myapplication.viewmodel.SeguimientoViewModel
 
 @Composable
 fun HomeScreen(
     onLineaClick: (Int) -> Unit = {},
     onProyectoClick: (Int) -> Unit = {},
     onIndicadoresClick: () -> Unit = {},
-    onManageDataClick: () -> Unit = {}
+    onManageDataClick: () -> Unit = {},
+    onMiEspacioClick: () -> Unit = {}
 ) {
     val viewModel: HomeViewModel = viewModel()
+    val seguimientoViewModel: SeguimientoViewModel = viewModel()
     val uiState = viewModel.uiState
+    val seguimiento = seguimientoViewModel.resumen.seguimiento
 
     LaunchedEffect(Unit) { viewModel.cargarDatos() }
 
@@ -105,6 +111,14 @@ fun HomeScreen(
         ) {
             Text("Administrar datos")
         }
+        OutlinedButton(
+            onClick = onMiEspacioClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp)
+        ) {
+            Text("Mi espacio · ${seguimiento.proyectoIds.size} proyectos · ${seguimiento.publicacionIds.size} publicaciones")
+        }
 
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -144,8 +158,13 @@ fun HomeScreen(
                     )
                 }
             } else {
-                items(uiState.proyectos) { proyecto ->
-                    ProyectoCard(proyecto = proyecto, onClick = { onProyectoClick(proyecto.id) })
+                items(uiState.proyectos, key = { "project-${it.id}" }) { proyecto ->
+                    ProyectoCard(
+                        proyecto = proyecto,
+                        onClick = { onProyectoClick(proyecto.id) },
+                        seguido = proyecto.id in seguimiento.proyectoIds,
+                        onSeguirClick = { seguimientoViewModel.alternarProyecto(proyecto.id) }
+                    )
                 }
             }
         }
@@ -183,7 +202,9 @@ fun LineaCard(
 @Composable
 fun ProyectoCard(
     proyecto: Proyecto,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    seguido: Boolean = false,
+    onSeguirClick: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier
@@ -215,6 +236,9 @@ fun ProyectoCard(
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.secondary
                 )
+                TextButton(onClick = onSeguirClick) {
+                    Text(if (seguido) "✓ Siguiendo" else "＋ Seguir proyecto")
+                }
             }
         }
     }
