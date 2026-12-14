@@ -9,6 +9,7 @@ import com.example.myapplication.model.ResumenSeguimiento
 import com.example.myapplication.model.Seguimiento
 import com.example.myapplication.model.crearResumenSeguimiento
 import com.example.myapplication.repository.Repository
+import androidx.core.content.edit
 
 private const val PREFERENCIAS_SEGUIMIENTO = "seguimiento_personal"
 private const val CLAVE_PROYECTOS = "proyectos_seguidos"
@@ -33,10 +34,13 @@ class SeguimientoViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private fun guardar(seguimiento: Seguimiento) {
-        preferencias.edit()
-            .putStringSet(CLAVE_PROYECTOS, seguimiento.proyectoIds.map(Int::toString).toSet())
-            .putStringSet(CLAVE_PUBLICACIONES, seguimiento.publicacionIds.map(Int::toString).toSet())
-            .apply()
+        preferencias.edit {
+            putStringSet(CLAVE_PROYECTOS, seguimiento.proyectoIds.map(Int::toString).toSet())
+                .putStringSet(
+                    CLAVE_PUBLICACIONES,
+                    seguimiento.publicacionIds.map(Int::toString).toSet()
+                )
+        }
         resumen = crearResumenSeguimiento(seguimiento, Repository.proyectos, Repository.publicaciones)
     }
 
