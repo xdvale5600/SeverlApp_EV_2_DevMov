@@ -23,6 +23,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +52,9 @@ fun HomeScreen(
     val seguimiento = seguimientoViewModel.resumen.seguimiento
 
     LaunchedEffect(Unit) { viewModel.cargarDatos() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        seguimientoViewModel.actualizar()
+    }
 
     Column(
         modifier = Modifier
